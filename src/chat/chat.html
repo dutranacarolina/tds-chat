@@ -7,16 +7,12 @@
     <title>tds-chat</title>
   </head>
   <body>
-     <div>
-      <label for="chat">TDS-CHAT</label><br>
-
-      <label for="nome">Seu nome:</label><br>
-      <input type="text" id="nome" name="nome"><br>
-
-      <label for="celular">Celular</label><br>
-      <input type="tel" id="celular" inputmode="numeric" placeholder="(11) 99999-9999"><br>
-      
-     </div>
+    <div class="digitar">
+        <input type="text" id="texto" placeholder="Digite uma mensagem">
+        <button id="btn-enviar">Enviar</button>
+    </div>
+    
+   
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
