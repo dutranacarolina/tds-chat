@@ -1,0 +1,143 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box; /*a largura e altura incluam o padding e a border*/
+}
+
+body{
+    background:#FFF9EE;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;/*100% da altura da tela*/
+    padding:20px;
+}
+
+/* CARD DO CHAT */
+
+.chat{
+    width:420px;
+    height:90vh;
+    background:white;
+    border-radius:25px; /*Arredonda os cantos*/
+    overflow:hidden;/*O que ultrapassar a borda será escondido*/
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 20px 45px rgba(0,0,0,.08);/*Adiciona sombra*/
+}
+
+/* CABEÇALHO */
+
+header{
+    background:#FFE082;
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.perfil{
+    display:flex;
+    align-items:center;
+    gap:15px;/*Espaço entre ft e texto*/
+}
+
+.foto{
+    width:50px;
+    height:50px;
+    border-radius:50%;/*Transforma em círculo*/
+    background:#F9C846;
+    flex-shrink:0;
+}
+
+#nome-contato{
+    font-size:18px;
+    color:#333;
+    font-weight:600;
+}
+
+/* ÁREA DAS MENSAGENS */
+
+#mensagens{
+    flex:1;
+    padding:25px;
+    overflow-y:auto;/*barra de rolagem*/
+    display:flex;
+    flex-direction:column;/*mensagem embaixo da outra*/
+    gap:15px;/*espaço entre mensagens*/
+    background:#FFF8E3;
+}
+
+/* MENSAGEM RECEBIDA */
+
+.recebida{
+    align-self:flex-start;
+    max-width:75%;
+    background:#FFD65A;
+    padding:14px 18px;
+    border-radius:18px;
+    border-bottom-left-radius:6px;
+    color:#333;
+    word-break:break-word;
+}
+
+/* MENSAGEM ENVIADA */
+
+.enviada{
+    align-self:flex-end;
+    max-width:75%;
+    background:white;
+    padding:14px 18px;
+    border-radius:18px;
+    border-bottom-right-radius:6px;/*parece o balao do whats*/
+    color:#333;
+    box-shadow:0 5px 12px rgba(0,0,0,.05);
+    word-break:break-word;/*quebra a linha*/
+}
+
+/* RODAPÉ */
+
+footer{
+    background:#FFF3D0;
+    padding:18px;
+}
+
+.digitar{
+    display:flex;
+    gap:12px;
+}
+
+/* INPUT */
+
+#texto{
+    flex:1;
+    height:55px;
+    border:none;
+    border-radius:15px;
+    padding:0 18px;
+    background:white;
+    font-size:15px;
+    transition:.3s;
+}
+
+#texto:focus{
+    box-shadow:0 0 0 4px rgba(255,200,61,.18);
+}
+
+/* BOTÃO */
+
+#btn-enviar{
+    width:58px;
+    border:none;
+    border-radius:15px;
+    background:#FFC83D;
+    color:#333;
+    font-size:22px;
+    cursor:pointer;/*Quando o mouse passa, vira uma mãozinha*/
+    transition:.3s;
+}
+
+#btn-enviar:hover{
+    background:#FFBE14;
+    box-shadow:0 10px 20px rgba(255,190,20,.30);
+}

@@ -2,152 +2,110 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:linear-gradient(180deg,#FFFBEA,#FFF3C8);
+    background:#FFF9EE;
+    min-height:100vh;
     display:flex;
-    flex-direction:column;
     justify-content:center;
     align-items:center;
-    min-height:100vh;
+    padding:20px;
 }
 
-/* Logo */
+/* Área principal */
 
-body > label{
-    width:340px;
-    padding:18px;
-    margin-bottom:35px;
+.login{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+    width:100%;
+    max-width:430px;
+}
 
-    background:linear-gradient(145deg,#FFE991,#FFD95D);
+/* Título */
 
-    border-radius:25px;
-
+.titulo{
     text-align:center;
+}
 
-    font-size:28px;
+.titulo h1{
+    font-size:48px;
+    letter-spacing:5px;
+    color:#2d2d2d;
     font-weight:700;
-    letter-spacing:2px;
+}
 
-    color:#5E4B00;
-
-    box-shadow:
-        0 15px 35px rgba(255,208,70,.25),
-        inset 0 2px 4px rgba(255,255,255,.5);
+.titulo p{
+    color:#8b8b8b;
+    margin-top:10px;
+    font-size:15px;
 }
 
 /* Card */
 
-form{
-
-    width:340px;
-
-    background:rgba(255,236,153,.88);
-
-    backdrop-filter:blur(8px);
-
-    padding:40px 30px;
-
-    border-radius:30px;
-
-    box-shadow:
-        0 20px 45px rgba(0,0,0,.08);
-
+.container{
+    width:100%;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
 }
 
-form div{
+/* Formulário */
+
+form{
     display:flex;
     flex-direction:column;
 }
 
-/* Labels */
-
 label{
-    color:#705800;
-    font-size:17px;
-    font-weight:600;
     margin-bottom:8px;
     margin-top:18px;
+    color:#555;
+    font-weight:500;
 }
 
-/* Inputs */
-
 input{
-
     width:100%;
-    height:52px;
-
-    border:none;
-
-    outline:none;
-
-    padding:0 20px;
-
-    border-radius:30px;
-
-    background:#FFFDF5;
-
+    height:55px;
+    border:2px solid #ECECEC;
+    border-radius:14px;
+    padding:0 18px;
     font-size:16px;
-
-    color:#444;
-
-    box-shadow:
-        inset 0 2px 6px rgba(0,0,0,.06);
-
     transition:.3s;
 }
 
+input::placeholder{
+    color:#A8A8A8;
+}
+
 input:focus{
-
-    transform:translateY(-2px);
-
-    box-shadow:
-        0 0 0 4px rgba(255,213,79,.35),
-        inset 0 2px 6px rgba(0,0,0,.05);
-
+    outline:none;
+    border-color:#FFC83D;
+    box-shadow:0 0 0 4px rgba(255,200,61,.18);
 }
 
 /* Botão */
 
 button{
-
+    width:100%;
+    height:56px;
     margin-top:35px;
-
-    height:55px;
-
     border:none;
-
-    border-radius:30px;
-
-    cursor:pointer;
-
+    border-radius:14px;
+    background:#FFC83D;
+    color:#2D2D2D;
     font-size:18px;
-
-    font-weight:bold;
-
-    color:#5B4500;
-
-    background:linear-gradient(145deg,#FFD84E,#F6C53E);
-
-    box-shadow:
-        0 10px 20px rgba(245,190,20,.35);
-
+    font-weight:600;
+    cursor:pointer;
     transition:.3s;
 }
 
 button:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:
-        0 15px 30px rgba(245,190,20,.45);
-
-}
-
-button:active{
-
-    transform:scale(.97);
-
+    background:#FFBE14;
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(255,190,20,.30);
 }

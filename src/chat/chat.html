@@ -5,14 +5,30 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tds-chat</title>
+    <link rel="stylesheet" href="chat.css">
   </head>
   <body>
-    <div class="digitar">
-        <input type="text" id="texto" placeholder="Digite uma mensagem">
-        <button id="btn-enviar">Enviar</button>
+  <div class="chat"> 
+
+  <header>
+    <div class="perfil">
+        <div class="foto" id="foto"></div>
+        <h2 id="nome-contato"></h2>
     </div>
+  </header>
+
+  <main id="mensagens">
+
+  </main>
+
+  <footer>
+    <div class="digitar">
+      <input type="text" id="texto" placeholder="Digite uma mensagem">
+      <button id="btn-enviar"> >> </button>
+    </div>
+  </footer>
+</div>
     
-   
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
