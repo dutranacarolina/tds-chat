@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>TDS Chat</title>
+</head>
+<body>
+
+<div class="app">
+<!-- LOGIN -->
+  
+<section id="tela-login" class="tela">
+    <div class="login-card">
+
+    <div class="logo">
+        <h1>TDS CHAT</h1>
+        <p>Converse em tempo real.</p>
+    </div>
+
+    <form id="form-login">
+    <div class="campo">
+        <label for="nome">Nome</label>
+
+        <input id="nome" type="text" placeholder="Digite seu nome" autocomplete="off">
+    </div>
+
+    <div class="campo">
+        <label for="celular">Celular</label>
+
+        <input id="celular" type="tel" placeholder="51999999999" autocomplete="off">
+    </div>
+
+        <button id="btn-login" type="submit">Entrar</button>
+        </form>
+    </div>
+</section>
+
+<!-- CONTATOS -->
+
+<section id="tela-contatos" class="tela oculto">
+    <main class="tela-contato">
+
+    <header class="cabecalho">
+        <h1>Mensagens</h1>
+    </header>
+
+    <div class="pesquisar">
+        <input type="text" id="buscar-contato" placeholder="Pesquisar contato...">
+    </div>
+
+    <div id="lista-contatos">
+        <!-- contatos criados pelo JS -->
+    </div>
+
+    </main>
+</section>
+
+<!-- CHAT -->  
+
+<section id="tela-chat" class="tela oculto">
+    <div class="chat">
+
+    <header>
+        <div class="perfil">
+        <div class="foto" id="foto"></div>
+
+        <h2 id="nome-contato"></h2>
+        </div>
+        </header>
+
+        <main id="mensagens"></main>
+        <footer>
+            <div class="digitar">
+            <input type="text" id="texto" placeholder="Digite uma mensagem">
+
+            <button id="btn-enviar"> >> </button>
+            </div>
+        </footer>
+    </div>
+</section>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
