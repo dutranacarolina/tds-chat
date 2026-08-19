@@ -6,8 +6,8 @@ console.log("main iniciou");
 import { createSenacChat } from "senac-chat";
 
 const chat = createSenacChat({
-    url: import.meta.env.VITE_SUPABASE_URL,
-    anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+  url: import.meta.env.VITE_SUPABASE_URL,
+  anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
 });
 
 // LOGIN
@@ -29,48 +29,47 @@ const telaLogin = document.getElementById("tela-login");
 const telaContatos = document.getElementById("tela-contatos");
 const telaChat = document.getElementById("tela-chat");
 
-function mostrarTela(tela){
-    telaLogin.classList.add("oculto");
-    telaContatos.classList.add("oculto");
-    telaChat.classList.add("oculto");
+function mostrarTela(tela) {
+  telaLogin.classList.add("oculto");
+  telaContatos.classList.add("oculto");
+  telaChat.classList.add("oculto");
 
-    tela.classList.remove("oculto");
+  tela.classList.remove("oculto");
 }
 
-if (formulario){
+if (formulario) {
   formulario.addEventListener("submit", fazerLogin);
 }
 
-async function fazerLogin(event){
-    event.preventDefault();
+async function fazerLogin(event) {
+  event.preventDefault();
 
-    if(nome.value == "" || celular.value == ""){
-        alert("Preencha todos os campos!");
-        return;
-    }
+  if (nome.value == "" || celular.value == "") {
+    alert("Preencha todos os campos!");
+    return;
+  }
 
-    const usuario = await chat.register({
-        phone: celular.value,
-        displayName: nome.value,
-        appName: "TDS-CHAT"
-    });
+  const usuario = await chat.register({
+    phone: celular.value,
+    displayName: nome.value,
+    appName: "TDS-CHAT",
+  });
 
-    localStorage.setItem("senac-phone", usuario.phone);
-    mostrarTela(telaContatos);
-    carregarContatos();
-    receberMensagens();
+  localStorage.setItem("senac-phone", usuario.phone);
+  mostrarTela(telaContatos);
+  carregarContatos();
+  receberMensagens();
 }
 
 // CARREGAR CONTATOS
-async function carregarContatos(){
-    listaContatos.innerHTML = "";
-    const contatos = await chat.listContacts();
-    console.log(contatos);
-    contatos.forEach(contato => {
-
-        const div = document.createElement("div");
-        div.classList.add("contato");
-        div.innerHTML =  `
+async function carregarContatos() {
+  listaContatos.innerHTML = "";
+  const contatos = await chat.listContacts();
+  console.log(contatos);
+  contatos.forEach((contato) => {
+    const div = document.createElement("div");
+    div.classList.add("contato");
+    div.innerHTML = `
          <div class="foto-contato"></div>
 
         <div class="info-contato">
@@ -79,118 +78,112 @@ async function carregarContatos(){
         </div>
     `;
 
-        div.addEventListener("click", function(){
-            abrirChat(contato);
-        });
-
-        listaContatos.appendChild(div);
+    div.addEventListener("click", function () {
+      abrirChat(contato);
     });
+
+    listaContatos.appendChild(div);
+  });
 }
 
-buscar.addEventListener("input", pesquisarContatos);
-function pesquisarContatos(){
+if (buscar) {
+  buscar.addEventListener("input", pesquisarContatos);
+}
+function pesquisarContatos() {
+  const texto = buscar.value.toLowerCase();
+  const contatos = document.querySelectorAll(".contato");
 
-    const texto = buscar.value.toLowerCase();
-    const contatos = document.querySelectorAll(".contato");
+  contatos.forEach((contato) => {
+    const nome = contato.innerText.toLowerCase();
 
-    contatos.forEach(contato => {
-        const nome = contato.innerText.toLowerCase();
-
-        if(nome.includes(texto)){
-            contato.style.display = "block";
-        }else{
-            contato.style.display = "none";
-        }
-    });
+    if (nome.includes(texto)) {
+      contato.style.display = "block";
+    } else {
+      contato.style.display = "none";
+    }
+  });
 }
 
 // ABRIR CHAT
 
 let contatoAtual = null;
 
-async function abrirChat(contato){
+async function abrirChat(contato) {
+  contatoAtual = contato;
 
-    contatoAtual = contato;
+  nomeContato.innerText = contato.display_name || contato.phone;
 
-     nomeContato.innerText = contato.display_name || contato.phone;
+  mostrarTela(telaChat);
 
-    mostrarTela(telaChat);
+  mensagens.innerHTML = "";
 
-    mensagens.innerHTML = "";
+  const historico = await chat.getHistory({
+    with: contato.phone,
+  });
 
-    const historico = await chat.getHistory({
-        with: contato.phone
-    });
+  historico.forEach((msg) => {
+    const div = document.createElement("div");
 
-    historico.forEach(msg => {
+    if (msg.from_phone == contato.phone) {
+      div.classList.add("recebida");
+    } else {
+      div.classList.add("enviada");
+    }
 
-        const div = document.createElement("div");
+    div.innerText = msg.text;
 
-        if(msg.from_phone == contato.phone){
-            div.classList.add("recebida");
-        }else{
-            div.classList.add("enviada");
-        }
-
-        div.innerText = msg.text;
-
-        mensagens.appendChild(div);
-    });
-
+    mensagens.appendChild(div);
+  });
 }
 // ENVIAR MENSAGEM
 
-if (btnEnviar){
+if (btnEnviar) {
   btnEnviar.addEventListener("click", enviarMensagem);
 }
 
-async function enviarMensagem(){
+async function enviarMensagem() {
+  if (!contatoAtual) {
+    alert("Escolha um contato primeiro");
+    return;
+  }
+  const mensagem = texto.value;
 
-    if(!contatoAtual){
-        alert("Escolha um contato primeiro");
-        return;
-    }
-    const mensagem = texto.value;
+  if (mensagem == "") {
+    return;
+  }
 
-    if(mensagem == ""){
-        return;
-    }
+  await chat.sendMessage({
+    to: contatoAtual.phone,
+    text: mensagem,
+  });
 
-    await chat.sendMessage({
-        to: contatoAtual.phone,
-        text: mensagem
-    });
+  const div = document.createElement("div");
 
-    const div = document.createElement("div");
+  div.classList.add("enviada");
+  div.innerText = mensagem;
 
-    div.classList.add("enviada");
-    div.innerText = mensagem;
+  mensagens.appendChild(div);
 
-    mensagens.appendChild(div);
-
-    texto.value = "";
+  texto.value = "";
 }
 
 // RECEBER MENSAGENS
 
-async function receberMensagens(){
-    chat.onMessage((msg) => {
+async function receberMensagens() {
+  chat.onMessage((msg) => {
+    if (!contatoAtual) {
+      return;
+    }
 
-        if(!contatoAtual){
-            return;
-        }
+    if (msg.from_phone != contatoAtual.phone) {
+      return;
+    }
 
-        if(msg.from_phone != contatoAtual.phone){
-            return;
-        }
+    const div = document.createElement("div");
 
-        const div = document.createElement("div");
+    div.classList.add("recebida");
+    div.innerText = msg.text;
 
-        div.classList.add("recebida");
-        div.innerText = msg.text;
-
-        mensagens.appendChild(div);
-
-    });
+    mensagens.appendChild(div);
+  });
 }
-
